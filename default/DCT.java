@@ -14,8 +14,21 @@ public class DCT {
 		System.out.println(Arrays.toString(input));
 		input = reverseAddAndConcatinate(input);
 		FFT instance = new FFT(input);
-		Complex [] ret = instance.run();
-		return ret;
+		Complex[] doubled = instance.run();
+		return toCoefficients(doubled);
+	}
+
+	// DCT-II: X[k] = sum of x[t] * cos(pi * (2t + 1) * k / 2n). The mirrored signal is
+	// symmetric around half a sample, so undo that shift, and halve it since each x[t] appears twice.
+	private Complex[] toCoefficients(Complex[] doubled) {
+		int n = doubled.length / 2;
+		Complex[] output = new Complex[n];
+		for (int k = 0; k < n; k++) {
+			double angle = Math.PI * k / (2 * n);
+			Complex shift = new Complex(Math.cos(angle), Math.sin(angle));
+			output[k] = new Complex(shift.times(doubled[k]).re() / 2, 0);
+		}
+		return output;
 	}
 
 	private Complex[] reverseAddAndConcatinate(Complex[] input) {

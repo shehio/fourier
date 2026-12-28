@@ -14,7 +14,7 @@ All sources live in [`default/`](default/) (no package declaration; classes comp
 | `DFT.java` | Direct O(n²) discrete Fourier transform. The `forward` flag selects forward vs. inverse; the inverse divides each term by n. |
 | `FFT.java` | Recursive radix-2 Cooley–Tukey FFT. Input is zero-padded to the next power of two. |
 | `IFFT.java` | Inverse FFT via the conjugate trick: conjugate → FFT → conjugate → scale by 1/n. |
-| `DCT.java` | Discrete cosine transform computed by mirroring the input (reverse-and-concatenate) and running the FFT on the doubled sequence. |
+| `DCT.java` | Unnormalized DCT-II of the zero-padded input, computed by mirroring it (reverse-and-concatenate), running the FFT on the doubled sequence, and undoing the half-sample shift. |
 | `PSD.java` | Power spectral density: per-bin squared magnitude of a complex spectrum. |
 
 Each transform class has a `main` method with a small demo (typically the sequence 0..4,
